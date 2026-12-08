@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevFlow Dashboard</title>
+</head>
+<body>
+  <h1>DevFlow</h1>
+  <p>Developer Productivity Dashboard</p>
+
+  <h2>My Tasks</h2>
+  <input id="taskInput" placeholder="Enter a task">
+  <button onclick="addTask()">Add Task</button>
+
+  <ul id="taskList"></ul>
+
+  <script>
+    const tasks = [];
+
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      const value = input.value.trim();
+
+      if (!value) return;
+
+      tasks.push(value);
+
+      const item = document.createElement("li");
+      item.textContent = value;
+
+      document.getElementById("taskList").appendChild(item);
+      input.value = "";
+    }
+  </script>
+</body>
+</html>
